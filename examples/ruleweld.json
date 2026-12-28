@@ -1,0 +1,8 @@
+{
+  "rules_dir": ".agents/rules",
+  "targets": ["claude", "cursor", "codex", "copilot", "windsurf"],
+  "max_always_tokens": 4000,
+  "max_rule_tokens": 1200,
+  "fail_on_dead_glob": true,
+  "fail_on_drift": true
+}

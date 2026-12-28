@@ -1,0 +1,14 @@
+# Compiled binaries
+/ruleweld
+*.exe
+*.test
+*.out
+
+# Local reports / env
+*.sarif
+.env
+
+# Editor / OS junk
+.DS_Store
+.idea/
+.vscode/
