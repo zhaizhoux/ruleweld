@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 440" width="1160" height="440" role="img" aria-label="ruleweld: Write AI coding rules once and compile to 5 ecosystems with CI drift, dead-glob and prompt-injection gate">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1160" height="440" rx="14" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1160" height="4" rx="2" fill="url(#bar)"/>
+  <circle cx="28" cy="26" r="5.5" fill="#ef4444"/>
+  <circle cx="48" cy="26" r="5.5" fill="#f59e0b"/>
+  <circle cx="68" cy="26" r="5.5" fill="#10b981"/>
+  <text x="92" y="30" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="600">ruleweld — 1 Canonical .agents/rules/*.md -&gt; 5 AI Agent Ecosystems + SARIF 2.1.0 CI Gate</text>
+  <rect x="944" y="13" width="196" height="24" rx="6" fill="#181c3a" stroke="#818cf8" stroke-opacity="0.5"/>
+  <text x="1042" y="29" text-anchor="middle" fill="#c7d2fe" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">SARIF 2.1.0 READY</text>
+
+  <!-- Left: Compile output -->
+  <rect x="24" y="54" width="540" height="362" rx="10" fill="#0b1222" stroke="#1e293b"/>
+  <text x="42" y="80" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="13" font-weight="700">$ ruleweld compile  # 3 canonical rules -&gt; 11 target files</text>
+  <line x1="42" y1="92" x2="546" y2="92" stroke="#1e293b"/>
+  <g font-family="ui-monospace,monospace" font-size="11.8">
+    <rect x="40" y="106" width="508" height="44" rx="6" fill="#111c33" stroke="#334155"/>
+    <text x="54" y="124" fill="#38bdf8" font-weight="700">[claude  ]</text>
+    <text x="142" y="124" fill="#e2e8f0">CLAUDE.md + .claude/rules/*.md</text>
+    <text x="54" y="141" fill="#94a3b8" font-size="11">Native YAML paths: frontmatter &amp; deterministic hashes</text>
+
+    <rect x="40" y="158" width="508" height="44" rx="6" fill="#111c33" stroke="#334155"/>
+    <text x="54" y="176" fill="#818cf8" font-weight="700">[cursor  ]</text>
+    <text x="142" y="176" fill="#e2e8f0">.cursor/rules/*.mdc</text>
+    <text x="54" y="193" fill="#94a3b8" font-size="11">Native globs: + alwaysApply: true|false per rule</text>
+
+    <rect x="40" y="210" width="508" height="44" rx="6" fill="#111c33" stroke="#334155"/>
+    <text x="54" y="228" fill="#34d399" font-weight="700">[codex   ]</text>
+    <text x="142" y="228" fill="#e2e8f0">AGENTS.md</text>
+    <text x="54" y="245" fill="#94a3b8" font-size="11">Unified always-apply + scoped Applies-to sections</text>
+
+    <rect x="40" y="262" width="508" height="44" rx="6" fill="#111c33" stroke="#334155"/>
+    <text x="54" y="280" fill="#fbbf24" font-weight="700">[copilot ]</text>
+    <text x="142" y="280" fill="#e2e8f0">.github/copilot-instructions.md + *.instructions.md</text>
+    <text x="54" y="297" fill="#94a3b8" font-size="11">Native applyTo: frontmatter for scoped rules</text>
+
+    <rect x="40" y="314" width="508" height="44" rx="6" fill="#111c33" stroke="#334155"/>
+    <text x="54" y="332" fill="#2dd4bf" font-weight="700">[windsurf]</text>
+    <text x="142" y="332" fill="#e2e8f0">.windsurfrules</text>
+    <text x="54" y="349" fill="#94a3b8" font-size="11">Token-budgeted: always=61 tok/turn | scoped=87 tok</text>
+
+    <text x="42" y="394" fill="#6ee7b7" font-size="11.8" font-weight="700">Tip: Migrate any existing repo in 1 step -&gt; ruleweld import</text>
+  </g>
+
+  <!-- Right: CI Gate -->
+  <rect x="596" y="54" width="540" height="362" rx="10" fill="#0b1222" stroke="#1e293b"/>
+  <text x="614" y="80" fill="#fb7185" font-family="ui-monospace,monospace" font-size="13" font-weight="700">$ ruleweld check -format sarif &gt; ruleweld.sarif</text>
+  <line x1="614" y1="92" x2="1118" y2="92" stroke="#1e293b"/>
+  <g font-family="ui-monospace,monospace" font-size="11.5">
+    <rect x="612" y="108" width="506" height="52" rx="6" fill="#231222" stroke="#fb7185" stroke-opacity="0.4"/>
+    <text x="626" y="128" fill="#fb7185" font-weight="700">ERROR RW001 drift         AGENTS.md</text>
+    <text x="626" y="147" fill="#cbd5e1">Target drifted from canonical .agents/rules/*.md</text>
+
+    <rect x="612" y="170" width="506" height="52" rx="6" fill="#231222" stroke="#fb7185" stroke-opacity="0.4"/>
+    <text x="626" y="190" fill="#fb7185" font-weight="700">ERROR RW002 dead-glob     .agents/rules/legacy.md</text>
+    <text x="626" y="209" fill="#cbd5e1">Glob "src/legacy/**" matches 0 real files in repository</text>
+
+    <rect x="612" y="232" width="506" height="52" rx="6" fill="#241e12" stroke="#fbbf24" stroke-opacity="0.4"/>
+    <text x="626" y="252" fill="#fbbf24" font-weight="700">WARN  RW006 duplicate     .agents/rules/legacy.md</text>
+    <text x="626" y="271" fill="#cbd5e1">Bullet directive already stated in core.md (budget bloat)</text>
+
+    <rect x="612" y="294" width="506" height="52" rx="6" fill="#231222" stroke="#fb7185" stroke-opacity="0.4"/>
+    <text x="626" y="314" fill="#fb7185" font-weight="700">ERROR RW007 prompt-safety .agents/rules/legacy.md</text>
+    <text x="626" y="333" fill="#cbd5e1">Suspicious prompt-injection / BiDi / curl|sh directive</text>
+
+    <rect x="612" y="358" width="506" height="42" rx="6" fill="#0d2621" stroke="#34d399" stroke-opacity="0.4"/>
+    <text x="626" y="384" fill="#6ee7b7" font-weight="700">Exports valid SARIF 2.1.0 directly to GitHub Code Scanning</text>
+  </g>
+</svg>
