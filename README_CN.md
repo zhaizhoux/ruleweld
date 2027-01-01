@@ -9,6 +9,10 @@
 
 [English Documentation (README.md)](README.md)
 
+<p align="center">
+  <img src="./assets/demo.svg" alt="ruleweld 演示：5 大 AI 编码生态规则编译与 SARIF 2.1.0 CI 门禁" width="100%"/>
+</p>
+
 ---
 
 ## 解决什么痛点？
@@ -108,6 +112,21 @@ go vet ./...
 go test -count=1 -race -cover ./...
 ./scripts/smoke.sh
 ```
+
+---
+
+## 相关零依赖 AI Agent 工程工具矩阵
+
+同属纯 Go 标准库零依赖的 AI 编程助手工程化工具套件：
+
+| 工具 | 解决的核心痛点 | 亮点能力 |
+| :--- | :--- | :--- |
+| **[`mcpcast`](https://github.com/zhaizhoux/mcpcast)** | 一次编写 MCP 配置 -> 确定性编译同步至 **Claude Code / Cursor / VS Code / Windsurf / Codex TOML** + 7 项安全审计 | [在线交互 Playground](https://zhaizhoux.github.io/mcpcast/) |
+| **[`ruleweld`](https://github.com/zhaizhoux/ruleweld)** | 一次编写编码规则 -> 编译至 `CLAUDE.md`、`.cursor/rules/*.mdc`、`AGENTS.md`、Copilot 与 Windsurf + 死 Glob / Token 预算 / 提示词注入门禁 | SARIF 2.1.0 / CI 门禁 |
+| **[`mojiguard`](https://github.com/zhaizhoux/mojiguard)** | 拦截大模型工具调用中的 `\uXXXX` 转义泄漏、单半字节中日韩字符漂移、乱码与 BiDi 隐藏字符 | Claude Code `PreToolUse` Hook |
+| **[`repoknit`](https://github.com/zhaizhoux/repoknit)** | 基于 `--budget` Token 预算与 BM25 + `git diff` 相关性排序的代码库打包器（5 语言符号骨架 + 自动密钥脱敏） | XML / Markdown / JSON |
+| **[`toolleash`](https://github.com/zhaizhoux/toolleash)** | 亚 3ms AI Agent 工具调用前防火墙、工作区路径沙箱与 SHA-256 防篡改审计日志 | PreToolUse 安全防火墙 |
+| **[`judgeknit`](https://github.com/zhaizhoux/judgeknit)** | LLM-as-a-Judge 评测偏差与校准审计工具（位置翻转、长度偏好与连续二次加权 Kappa） | JSON / Markdown 报告 |
 
 ## 开源协议
 
