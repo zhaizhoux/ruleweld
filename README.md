@@ -9,6 +9,10 @@
 
 [中文文档 (README_CN.md)](README_CN.md)
 
+<p align="center">
+  <img src="./assets/demo.svg" alt="ruleweld demo showing 5-ecosystem AI rule compilation and SARIF 2.1.0 CI gate" width="100%"/>
+</p>
+
 ---
 
 ## Why `ruleweld`?
@@ -205,6 +209,21 @@ go test -count=1 -race -cover ./...
 - [ ] **Prebuilt release binaries & Homebrew tap** via GoReleaser
 
 ---
+
+---
+
+## Related Zero-Dep AI-Agent DevTools
+
+Part of a cohesive suite of zero-dependency Go CLIs built for AI coding agent teams:
+
+| Tool | Purpose | Key Output / Hook |
+| :--- | :--- | :--- |
+| **[`mcpcast`](https://github.com/zhaizhoux/mcpcast)** | Compile 1 MCP manifest -> **Claude Code, Cursor, VS Code, Windsurf & Codex TOML** + 7 security/drift gates | [Live Playground](https://zhaizhoux.github.io/mcpcast/) |
+| **[`ruleweld`](https://github.com/zhaizhoux/ruleweld)** | Compile `.agents/rules/*.md` -> `CLAUDE.md`, `.cursor/rules/*.mdc`, `AGENTS.md`, Copilot & Windsurf + dead-glob & injection CI gate | SARIF 2.1.0 / CI Gate |
+| **[`mojiguard`](https://github.com/zhaizhoux/mojiguard)** | Block `\uXXXX` escape leaks, single-nibble CJK/Hangul drift, mojibake & Trojan Source BiDi before disk writes | Claude Code `PreToolUse` Hook |
+| **[`repoknit`](https://github.com/zhaizhoux/repoknit)** | Token-budgeted, BM25 + `git diff`-ranked codebase packer with 5-language symbol skeletons & secret redaction | XML / Markdown / JSON |
+| **[`toolleash`](https://github.com/zhaizhoux/toolleash)** | Sub-3ms Pre-Tool execution firewall, workspace path jail & SHA-256 tamper-evident audit log | PreToolUse Firewall |
+| **[`judgeknit`](https://github.com/zhaizhoux/judgeknit)** | LLM-as-a-Judge bias & calibration auditor (position flip, length bias, continuous quadratic weighted kappa) | JSON / Markdown Report |
 
 ## Contributing & License
 
