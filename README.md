@@ -1,13 +1,14 @@
 # ruleweld
 
 [![CI](https://github.com/zhaizhoux/ruleweld/actions/workflows/ci.yml/badge.svg)](https://github.com/zhaizhoux/ruleweld/actions/workflows/ci.yml)
+[![Live Playground](https://img.shields.io/badge/Live_Playground-Try_in_Browser-818cf8?style=flat&logo=googlechrome&logoColor=white)](https://zhaizhoux.github.io/ruleweld/)
 [![Go 1.22+](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)](https://go.dev/)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#architecture)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **Write AI coding rules ONCE in `.agents/rules/*.md` and compile deterministically to Claude Code (`CLAUDE.md` + `.claude/rules/`), Cursor (`.cursor/rules/*.mdc`), Codex CLI (`AGENTS.md`), GitHub Copilot (`.github/copilot-instructions.md` + `.instructions.md`), and Windsurf (`.windsurfrules`) — with a CI gate that catches target drift, dead globs, token budget bloat, duplicate rules, and hidden prompt-injection attacks (Table, JSON & SARIF 2.1.0).**
 
-[中文文档 (README_CN.md)](README_CN.md)
+**[Try the Live Browser Playground (100% Client-Side) &rarr;](https://zhaizhoux.github.io/ruleweld/)** &nbsp;|&nbsp; [中文文档 (README_CN.md)](README_CN.md)
 
 <p align="center">
   <img src="./assets/demo.svg" alt="ruleweld demo showing 5-ecosystem AI rule compilation and SARIF 2.1.0 CI gate" width="100%"/>
