@@ -41,6 +41,10 @@ Every engineering team in 2026 runs a mix of Claude Code, Cursor, Codex CLI, Git
 ### 1. Install
 
 ```bash
+# Homebrew (macOS / Linux — no Go toolchain required)
+brew install zhaizhoux/tap/ruleweld
+
+# Or install via Go (prebuilt macOS/Linux/Windows binaries also in GitHub Releases)
 go install github.com/zhaizhoux/ruleweld/cmd/ruleweld@latest
 ```
 
