@@ -1,0 +1,83 @@
+name: "ruleweld — Multi-IDE AI Rules Drift & Prompt-Safety Gate"
+description: "Verify zero rule drift across Claude Code, Cursor, Codex, Copilot & Windsurf + catch dead globs, token bloat & prompt injection (SARIF 2.1.0)."
+author: "zhaizhoux"
+branding:
+  icon: "check-circle"
+  color: "purple"
+
+inputs:
+  dir:
+    description: "Repository root directory containing ruleweld.json and .agents/rules/"
+    required: false
+    default: "."
+  format:
+    description: "Output format: table, json, or sarif"
+    required: false
+    default: "table"
+  sarif-file:
+    description: "Optional path to also write a SARIF 2.1.0 report for GitHub Code Scanning"
+    required: false
+    default: ""
+  version:
+    description: "ruleweld release tag to download (e.g. v0.2.0)"
+    required: false
+    default: "v0.2.0"
+  mode:
+    description: "Execution mode: 'check' (default) or 'demo' (offline self-test)"
+    required: false
+    default: "check"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Download, verify SHA-256, and run ruleweld
+      shell: bash
+      env:
+        RULEWELD_VERSION: ${{ inputs.version }}
+        RULEWELD_DIR: ${{ inputs.dir }}
+        RULEWELD_FORMAT: ${{ inputs.format }}
+        RULEWELD_SARIF_FILE: ${{ inputs.sarif-file }}
+        RULEWELD_MODE: ${{ inputs.mode }}
+      run: |
+        set -euo pipefail
+        OS="linux"
+        case "${RUNNER_OS:-Linux}" in
+          macOS) OS="darwin" ;;
+          Linux) OS="linux" ;;
+          *) echo "::error::Unsupported runner OS for composite action: ${RUNNER_OS}"; exit 1 ;;
+        esac
+        ARCH="amd64"
+        case "${RUNNER_ARCH:-X64}" in
+          ARM64) ARCH="arm64" ;;
+          X64) ARCH="amd64" ;;
+          *) echo "::error::Unsupported runner ARCH: ${RUNNER_ARCH}"; exit 1 ;;
+        esac
+
+        TMPDIR="$(mktemp -d)"
+        trap 'rm -rf "$TMPDIR"' EXIT
+        ASSET="ruleweld_${RULEWELD_VERSION}_${OS}_${ARCH}.tar.gz"
+        BASE="https://github.com/zhaizhoux/ruleweld/releases/download/${RULEWELD_VERSION}"
+
+        curl -fsSL "${BASE}/${ASSET}" -o "${TMPDIR}/${ASSET}"
+        curl -fsSL "${BASE}/checksums.txt" -o "${TMPDIR}/checksums.txt"
+        (cd "$TMPDIR" && grep " ${ASSET}\$" checksums.txt | sha256sum -c -)
+        tar -xzf "${TMPDIR}/${ASSET}" -C "$TMPDIR" ruleweld
+        chmod +x "${TMPDIR}/ruleweld"
+
+        if [ "$RULEWELD_MODE" = "demo" ]; then
+          "${TMPDIR}/ruleweld" demo
+          echo "### ruleweld Action Smoke Demo: PASS" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+        fi
+
+        set +e
+        if [ -n "$RULEWELD_SARIF_FILE" ]; then
+          "${TMPDIR}/ruleweld" check -dir "$RULEWELD_DIR" -format sarif > "$RULEWELD_SARIF_FILE"
+          RC=$?
+          echo "Wrote SARIF 2.1.0 report to ${RULEWELD_SARIF_FILE}"
+        else
+          "${TMPDIR}/ruleweld" check -dir "$RULEWELD_DIR" -format "$RULEWELD_FORMAT"
+          RC=$?
+        fi
+        set -e
+        exit "$RC"
