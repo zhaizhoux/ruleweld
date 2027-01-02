@@ -148,7 +148,7 @@ ruleweld check
 Add to GitHub Actions (zero Go setup required — downloads SHA-256 verified prebuilt binary):
 
 ```yaml
-- uses: zhaizhoux/ruleweld@main
+- uses: zhaizhoux/ruleweld@v1
   with:
     dir: .
     sarif-file: ruleweld.sarif
