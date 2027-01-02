@@ -145,11 +145,13 @@ ruleweld check
 | `RW006` | `duplicate-directive` | `WARN` | Identical bullet directive repeated across multiple rule files |
 | `RW007` | `prompt-safety` | `ERROR` | Zero-width / BiDi / Unicode Tag chars or prompt-injection / `curl \| sh` directives |
 
-Add to GitHub Actions:
+Add to GitHub Actions (zero Go setup required — downloads SHA-256 verified prebuilt binary):
 
 ```yaml
-- name: Verify AI agent rules
-  run: ruleweld check -format sarif > ruleweld.sarif
+- uses: zhaizhoux/ruleweld@main
+  with:
+    dir: .
+    sarif-file: ruleweld.sarif
 ```
 
 ---
