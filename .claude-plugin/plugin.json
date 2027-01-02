@@ -1,0 +1,20 @@
+{
+  "name": "ruleweld",
+  "version": "0.2.1",
+  "description": "Compile shared .agents/rules/*.md into Codex AGENTS.md, Claude Code CLAUDE.md, Cursor .mdc, Copilot, and Windsurf rules with SARIF 2.1.0 lint gates.",
+  "author": {
+    "name": "zhaizhoux",
+    "url": "https://github.com/zhaizhoux"
+  },
+  "homepage": "https://zhaizhoux.github.io/ruleweld/",
+  "repository": "https://github.com/zhaizhoux/ruleweld",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "claude-code",
+    "cursor",
+    "agents-md",
+    "rules",
+    "sarif"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "ruleweld",
+  "version": "0.2.1",
+  "description": "Compile shared .agents/rules/*.md into Codex AGENTS.md, Claude Code CLAUDE.md, Cursor .mdc, Copilot, and Windsurf rules with SARIF 2.1.0 lint gates.",
+  "author": {
+    "name": "zhaizhoux",
+    "url": "https://github.com/zhaizhoux"
+  },
+  "homepage": "https://zhaizhoux.github.io/ruleweld/",
+  "repository": "https://github.com/zhaizhoux/ruleweld",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "agents-md",
+    "claude-code",
+    "cursor",
+    "rules",
+    "linter"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ruleweld",
+    "shortDescription": "Compile shared .agents/rules/*.md into Codex AGENTS.md, Claude Code CLAUDE.md, Cursor .mdc, Copilot, and Windsurf rules with SARIF 2.1.0 lint gates.",
+    "longDescription": "ruleweld is a zero-dependency Go CLI and interactive playground that keeps AI coding rules synchronized from one canonical .agents/rules/ source to AGENTS.md, CLAUDE.md, .cursor/rules/*.mdc, .github/copilot-instructions.md, and .windsurfrules while linting dead globs, token budgets, and prompt-injection patterns.",
+    "developerName": "zhaizhoux",
+    "category": "Development & Workflow"
+  }
+}
