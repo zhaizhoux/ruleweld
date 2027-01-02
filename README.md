@@ -236,3 +236,12 @@ Part of a cohesive suite of zero-dependency Go CLIs built for AI coding agent te
 
 Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).
 Licensed under the [MIT License](LICENSE).
+
+## Claude Code Native Plugin
+
+Install `ruleweld` directly via the Claude Code plugin marketplace (also ships `.codex-plugin/plugin.json` & `skills/ruleweld/SKILL.md` for OpenAI Codex):
+
+```bash
+claude plugin marketplace add zhaizhoux/ruleweld
+claude plugin install ruleweld@ruleweld
+```
