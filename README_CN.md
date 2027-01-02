@@ -1,13 +1,14 @@
 # ruleweld
 
 [![CI](https://github.com/zhaizhoux/ruleweld/actions/workflows/ci.yml/badge.svg)](https://github.com/zhaizhoux/ruleweld/actions/workflows/ci.yml)
+[![Live Playground](https://img.shields.io/badge/在线体验-Live_Playground-818cf8?style=flat&logo=googlechrome&logoColor=white)](https://zhaizhoux.github.io/ruleweld/)
 [![Go 1.22+](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)](https://go.dev/)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#架构设计)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **一份规范源（`.agents/rules/*.md`），一键确定性编译同步至 5 大 AI 编码助手生态：Claude Code（`CLAUDE.md` + `.claude/rules/`）、Cursor（`.cursor/rules/*.mdc`）、Codex CLI（`AGENTS.md`）、GitHub Copilot（`.github/copilot-instructions.md` + `.instructions.md`）与 Windsurf（`.windsurfrules`）——内置 CI 防漂移、死 Glob 拦截、Token 预算控制、重复指令去重与隐藏 Unicode / 提示词注入门禁（支持 Table / JSON / SARIF 2.1.0）。**
 
-[English Documentation (README.md)](README.md)
+**[立即打开在线 Playground（纯浏览器本地运行）&rarr;](https://zhaizhoux.github.io/ruleweld/)** &nbsp;|&nbsp; [English Documentation (README.md)](README.md)
 
 <p align="center">
   <img src="./assets/demo.svg" alt="ruleweld 演示：5 大 AI 编码生态规则编译与 SARIF 2.1.0 CI 门禁" width="100%"/>
@@ -42,6 +43,10 @@
 ### 1. 安装
 
 ```bash
+# Homebrew (macOS / Linux，无需安装 Go 环境)
+brew install zhaizhoux/tap/ruleweld
+
+# 或使用 Go 直接安装（预编译全平台二进制见 GitHub Releases）
 go install github.com/zhaizhoux/ruleweld/cmd/ruleweld@latest
 ```
 
